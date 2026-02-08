@@ -1,0 +1,101 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+{{ title }}
+{% endblock %}
+
+{% block content %}
+    <h1>Статистика достопримечательностей</h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card stat-card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Общая статистика</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <tr>
+                            <td>Всего достопримечательностей:</td>
+                            <td class="text-end"><strong>{{ stats.total_sights }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Средний рейтинг:</td>
+                            <td class="text-end"><strong>{{ stats.avg_rating|floatformat:2 }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Общее число посетителей в год:</td>
+                            <td class="text-end"><strong>{{ stats.total_visitors }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Средняя стоимость входа:</td>
+                            <td class="text-end"><strong>{{ stats.avg_entrance_fee|floatformat:2 }} руб.</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Самый старый год постройки:</td>
+                            <td class="text-end"><strong>{{ stats.min_year|default:"-" }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Самый новый год постройки:</td>
+                            <td class="text-end"><strong>{{ stats.max_year|default:"-" }}</strong></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card stat-card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Статистика по типам</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Тип</th>
+                                <th class="text-end">Кол-во</th>
+                                <th class="text-end">Ср. рейтинг</th>
+                                <th class="text-end">Посетители</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stat in stats_by_type %}
+                            <tr>
+                                <td>
+                                    {% for type_id, type_name in types %}
+                                        {% if type_id == stat.type %}
+                                            {{ type_name }}
+                                        {% endif %}
+                                    {% endfor %}
+                                </td>
+                                <td class="text-end">{{ stat.count }}</td>
+                                <td class="text-end">{{ stat.avg_rating|floatformat:2 }}</td>
+                                <td class="text-end">{{ stat.total_visitors|default:0 }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center">Нет данных</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card stat-card mt-4">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">Распределение по рейтингу</h5>
+        </div>
+        <div class="card-body">
+            <p>Всего объектов по рейтингу:</p>
+            <ul>
+                <li>Высокий рейтинг (4.0-5.0): {{ high_rating_count }}</li>
+                <li>Средний рейтинг (2.0-3.9): {{ medium_rating_count }}</li>
+                <li>Низкий рейтинг (0-1.9): {{ low_rating_count }}</li>
+            </ul>
+        </div>
+    </div>
+{% endblock %}

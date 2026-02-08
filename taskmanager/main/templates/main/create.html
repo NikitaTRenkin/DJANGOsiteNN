@@ -1,0 +1,91 @@
+<!-- create.html -->
+{% extends 'main/base.html' %}
+
+{% block title %}
+Добавить достопримечательность
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Добавить достопримечательность</h1>
+
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="mb-4">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Название *</label>
+                    {{ form.name }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Тип</label>
+                    {{ form.type }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Адрес</label>
+                    {{ form.address }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Год постройки</label>
+                    {{ form.year_built }}
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label">Рейтинг (0-5)</label>
+                    {{ form.rating }}
+                    <div class="form-text">{{ form.rating.help_text }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Стоимость входа (руб.)</label>
+                    {{ form.entrance_fee }}
+                    <div class="form-text">{{ form.entrance_fee.help_text }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Посетителей в год</label>
+                    {{ form.visitors_per_year }}
+                </div>
+
+                <!-- ПОЛЕ ДЛЯ ИЗОБРАЖЕНИЯ -->
+                <div class="mb-3">
+                    <label class="form-label">Изображение</label>
+                    {{ form.image }}
+                    <div class="form-text">{{ form.image.help_text }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Описание</label>
+            {{ form.description }}
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-success">Добавить достопримечательность</button>
+            <a href="{% url 'home' %}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+
+<style>
+.form-control, .form-select {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #ced4da;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: white;
+}
+</style>
+{% endblock %}

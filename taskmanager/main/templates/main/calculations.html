@@ -1,0 +1,76 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+{{ title }}
+{% endblock %}
+
+{% block content %}
+    <h1>Расчеты и анализ</h1>
+    <p class="text-muted">Анализ ценности достопримечательностей (рейтинг/стоимость)</p>
+
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Название</th>
+                <th>Рейтинг</th>
+                <th>Стоимость</th>
+                <th>Ценность<br><small>(рейтинг/стоимость)</small></th>
+                <th>Популярность</th>
+                <th>Возраст</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for calc in calculations %}
+            <tr>
+                <td>{{ calc.sight.name }}</td>
+                <td>
+                    <span class="badge bg-{% if calc.sight.rating >= 4 %}success{% elif calc.sight.rating >= 2.5 %}warning{% else %}danger{% endif %}">
+                        {{ calc.sight.rating|floatformat:1 }}
+                    </span>
+                </td>
+                <td>
+                    {% if calc.sight.entrance_fee == 0 %}
+                        <span class="badge bg-success">Бесплатно</span>
+                    {% else %}
+                        {{ calc.sight.entrance_fee }} руб.
+                    {% endif %}
+                </td>
+                <td>
+                    <span class="badge bg-{% if calc.value_for_money > 1 %}success{% elif calc.value_for_money > 0.5 %}warning{% else %}danger{% endif %}">
+                        {{ calc.value_for_money }}
+                    </span>
+                </td>
+                <td>
+                    <span class="badge
+                        {% if calc.popularity == 'Очень высокая' %}bg-danger
+                        {% elif calc.popularity == 'Высокая' %}bg-warning
+                        {% elif calc.popularity == 'Средняя' %}bg-info
+                        {% else %}bg-secondary{% endif %}">
+                        {{ calc.popularity }}
+                    </span>
+                </td>
+                <td>
+                    {% if calc.age != 'Неизвестно' %}
+                        {{ calc.age }} лет
+                    {% else %}
+                        {{ calc.age }}
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">Нет данных для расчетов</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="alert alert-info mt-4">
+        <h5>Методика расчета:</h5>
+        <ul>
+            <li><strong>Ценность</strong> = Рейтинг / Стоимость входа (для бесплатных: рейтинг × 2)</li>
+            <li><strong>Популярность</strong> определяется по количеству посетителей в год</li>
+            <li><strong>Возраст</strong> рассчитывается от текущего года</li>
+        </ul>
+    </div>
+{% endblock %}

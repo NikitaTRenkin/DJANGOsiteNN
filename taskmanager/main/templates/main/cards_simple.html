@@ -1,0 +1,43 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+Достопримечательности
+{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Достопримечательности Нижнего Новгорода</h1>
+
+    <div class="row">
+        {% for sight in tasks %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ sight.name }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ sight.get_type_display }}</h6>
+                    <p class="card-text">{{ sight.description }}</p>
+                    <div class="mb-2">
+                        <span class="badge bg-secondary">{{ sight.address|default:"Адрес не указан" }}</span>
+                    </div>
+                    <div>
+                        <span class="badge bg-warning">Рейтинг: {{ sight.rating|floatformat:1 }}</span>
+                        {% if sight.entrance_fee == 0 %}
+                            <span class="badge bg-success">Бесплатно</span>
+                        {% else %}
+                            <span class="badge bg-info">{{ sight.entrance_fee }} руб.</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-footer text-muted">
+                    Год: {{ sight.year_built|default:"Неизвестно" }}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-warning">
+                Нет достопримечательностей. <a href="{% url 'create' %}">Добавить</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
